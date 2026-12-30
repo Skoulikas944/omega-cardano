@@ -80,7 +80,7 @@ class Handler(BaseHTTPRequestHandler):
 
 @pytest.fixture
 def service(monkeypatch):
-    for name in (bridge.KOIOS_TOKEN_VARIABLE, bridge.BLOCKFROST_TOKEN_VARIABLE,
+    for name in (bridge.KOIOS_TOKEN_VARIABLE, bridge.DEMETER_KEY_VARIABLE,
                  "http_proxy", "HTTP_PROXY", "all_proxy", "ALL_PROXY"):
         monkeypatch.delenv(name, raising=False)
     server = Service()
@@ -115,27 +115,28 @@ def graphql(**data):
     (("mainnet", "https://me:secret@koios.example", "", ""), "must not contain a login"),
     (("mainnet", "https://koios.example/?key=secret", "", ""), "must not contain a login"),
     (("mainnet", "https://koios.example:port", "", ""), "not a valid address"),
-    (("", "", "mainnet", ""), "needs a Blockfrost project token"),
-    (("", "", "preprod", ""), "needs a Blockfrost project token"),
+    (("", "", "mainnet", ""), "needs a Demeter key"),
+    (("", "", "preprod", ""), "needs a Demeter key"),
 ])
 def test_wrong_settings_are_explained(monkeypatch, arguments, words):
-    monkeypatch.delenv(bridge.BLOCKFROST_TOKEN_VARIABLE, raising=False)
+    monkeypatch.delenv(bridge.DEMETER_KEY_VARIABLE, raising=False)
     problem = bridge.init(*arguments)
     assert words in problem
     assert "secret" not in problem
 
 
-def test_token_for_the_other_midnight_network_is_refused_without_showing_it(monkeypatch):
-    monkeypatch.setenv(bridge.BLOCKFROST_TOKEN_VARIABLE, "nightpreprodSECRET123")
+@pytest.mark.parametrize("key", ["midnightrpc1SECRET", "nightmainnetSECRET", "midnightgraphql1SECRET\r\nX: y"])
+def test_wrong_kind_of_key_is_refused_without_showing_it(monkeypatch, key):
+    monkeypatch.setenv(bridge.DEMETER_KEY_VARIABLE, key)
     problem = bridge.init("", "", "mainnet", "")
-    assert "nightmainnet" in problem and "SECRET" not in problem
+    assert "midnightgraphql1" in problem and "SECRET" not in problem
 
 
 def test_public_addresses(monkeypatch):
-    monkeypatch.setenv(bridge.BLOCKFROST_TOKEN_VARIABLE, "nightmainnetABC123")
+    monkeypatch.setenv(bridge.DEMETER_KEY_VARIABLE, "midnightgraphql1abc123")
     assert bridge.init("Mainnet ", "", "mainnet", "") == ""
     assert bridge._settings["cardano_url"] == "https://api.koios.rest/api/v1"
-    assert bridge._settings["midnight_url"] == "https://midnight-mainnet.blockfrost.io/api/v0"
+    assert bridge._settings["midnight_url"] == "https://midnight-mainnet.midnight-graphql-m1.dmtr.host/api/v4/graphql"
     assert all(url.startswith("https://") for name, url in {**bridge.KOIOS_URLS, **bridge.MIDNIGHT_URLS}.items()
                if name != "undeployed")
 
@@ -144,11 +145,11 @@ def test_tokens_go_only_to_the_service_they_belong_to(service, monkeypatch):
     sent = []
     monkeypatch.setattr(bridge, "_request", lambda name, url, body=None, headers=None: sent.append((url, headers)) or [])
     monkeypatch.setenv(bridge.KOIOS_TOKEN_VARIABLE, "koios.token")
-    monkeypatch.setenv(bridge.BLOCKFROST_TOKEN_VARIABLE, "nightmainnetABC123")
+    monkeypatch.setenv(bridge.DEMETER_KEY_VARIABLE, "midnightgraphql1abc123")
     bridge.init("mainnet", "", "mainnet", "")
     bridge.cardano_status(), bridge.midnight_status()
     assert sent[0] == ("https://api.koios.rest/api/v1/tip", {"Authorization": "Bearer koios.token"})
-    assert sent[1] == ("https://midnight-mainnet.blockfrost.io/api/v0", {"project_id": "nightmainnetABC123"})
+    assert sent[1] == ("https://midnight-mainnet.midnight-graphql-m1.dmtr.host/api/v4/graphql", {"dmtr-api-key": "midnightgraphql1abc123"})
     sent.clear()
     bridge.init("mainnet", service.url, "mainnet", service.url)
     bridge.cardano_status(), bridge.midnight_status()
