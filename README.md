@@ -77,10 +77,10 @@ Like every Omega setting, these can also be given on the command line (`cardanoN
 
 | Environment variable | When |
 | --- | --- |
-| `BLOCKFROST_PROJECT_ID` | Required for Midnight `mainnet` and `preprod`, whose public indexer is run by [Blockfrost](https://blockfrost.io). Use a project ID for that Midnight network. |
+| `DEMETER_MIDNIGHT_GRAPHQL_API_KEY` | Required for Midnight `mainnet` and `preprod`, whose public indexer is run by [Demeter](https://demeter.run/docs/midnight) (in beta, with a free tier). Create a Midnight GraphQL key for that network. Preview needs none. |
 | `KOIOS_TOKEN` | Optional. A Koios account token, for higher limits. |
 
-Each token is sent only to the public service it belongs to, never to an address from the settings.
+Each of these is sent only to the public service it belongs to, never to an address from the settings.
 
 **Docker.** Omega's container starts the agent with an emptied environment, so these two variables do not arrive there. Cardano and Midnight `preview` work without them.
 
@@ -109,7 +109,7 @@ python3 -m pip install pytest
 python3 -m pytest -q tests
 ```
 
-148 tests. Most use a stand-in for both services on your own machine: wrong settings, mistyped addresses, failed contracts, oversized and malformed answers, redirects, timeouts and hostile names. The rest use answers recorded from the live services.
+150 tests. Most use a stand-in for both services on your own machine: wrong settings, mistyped addresses, failed contracts, oversized and malformed answers, redirects, timeouts and hostile names. The rest use answers recorded from the live services.
 
 ```sh
 python3 tests/e2e/run_e2e.py /path/to/PeTTa
@@ -123,7 +123,7 @@ This runs the real Omega loop, plugin loader and tool dispatch, with a script in
 | In Omega | Passes on Linux with v0.2.2 and with `main` at `1aab1c6` (30 December 2026), on PeTTa v1.0.4, SWI-Prolog 10.0.0 and Python 3.13 |
 | Midnight queries | Valid against the indexer's published v4 schema at `f3b516f` |
 | Live services | On 30 December 2026 the plugin's requests were sent to Koios (Cardano mainnet) and the Midnight preview indexer from a web browser, and the answers were run through the plugin. The plugin has not yet made those requests itself. |
-| Not seen live | A transaction whose contract failed, a stake address registered for DUST, and Midnight `mainnet` and `preprod` through Blockfrost |
+| Not seen live | A transaction whose contract failed, a stake address registered for DUST, and Midnight `mainnet` and `preprod` through Demeter |
 | Docker, Windows, macOS, a real LLM | Not run |
 | Independent security review | None |
 

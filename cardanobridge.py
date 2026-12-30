@@ -33,7 +33,7 @@ import zlib
 from datetime import datetime, timezone
 from typing import Any, Callable
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 logger = logging.getLogger(__name__)
 
@@ -51,17 +51,17 @@ KOIOS_URLS = {
 }
 
 # Midnight hosts the indexer of its preview network. For preprod and mainnet the
-# public indexer is Blockfrost's, and each request needs a project token.
+# public indexer is Demeter's, and each request needs a key for that network.
 MIDNIGHT_URLS = {
     "undeployed": "http://localhost:8088/api/v4/graphql",
     "preview": "https://indexer.preview.midnight.network/api/v4/graphql",
-    "preprod": "https://midnight-preprod.blockfrost.io/api/v0",
-    "mainnet": "https://midnight-mainnet.blockfrost.io/api/v0",
+    "preprod": "https://midnight-preprod.midnight-graphql-m1.dmtr.host/api/v4/graphql",
+    "mainnet": "https://midnight-mainnet.midnight-graphql-m1.dmtr.host/api/v4/graphql",
 }
-BLOCKFROST_TOKEN_PREFIXES = {"preprod": "nightpreprod", "mainnet": "nightmainnet"}
+DEMETER_NETWORKS = ("preprod", "mainnet")
 
 KOIOS_TOKEN_VARIABLE = "KOIOS_TOKEN"
-BLOCKFROST_TOKEN_VARIABLE = "BLOCKFROST_PROJECT_ID"
+DEMETER_KEY_VARIABLE = "DEMETER_MIDNIGHT_GRAPHQL_API_KEY"
 
 DISABLED = "disabled"
 
@@ -98,7 +98,7 @@ def init(cardano_network: str, cardano_url: str, midnight_network: str, midnight
         custom_cardano = _service_url(cardano_url, "cardanoKoiosUrl")
         custom_midnight = _service_url(midnight_url, "midnightIndexerUrl")
         if midnight_network != DISABLED and not custom_midnight:
-            _blockfrost_token(midnight_network)
+            _demeter_key(midnight_network)
     except LookupFailed as problem:
         logger.error("Cardano plugin settings: %s", problem.message)
         return problem.message
@@ -165,20 +165,19 @@ def _service_url(value: Any, setting: str) -> str:
     return value
 
 
-def _blockfrost_token(network: str) -> str:
-    """The token for a network that needs one, "" for a network that does not."""
-    prefix = BLOCKFROST_TOKEN_PREFIXES.get(network)
-    if prefix is None:
+def _demeter_key(network: str) -> str:
+    """The key for a network that needs one, "" for a network that does not."""
+    if network not in DEMETER_NETWORKS:
         return ""
-    token = os.environ.get(BLOCKFROST_TOKEN_VARIABLE, "").strip()
-    if not token:
+    key = os.environ.get(DEMETER_KEY_VARIABLE, "").strip()
+    if not key:
         raise LookupFailed(
-            "config", f"Midnight {network} needs a Blockfrost project token in {BLOCKFROST_TOKEN_VARIABLE}")
-    if not re.fullmatch(re.escape(prefix) + r"[A-Za-z0-9]+", token):
+            "config", f"Midnight {network} needs a Demeter key for Midnight GraphQL in {DEMETER_KEY_VARIABLE}")
+    if not re.fullmatch(r"midnightgraphql1[A-Za-z0-9_-]+", key):
         raise LookupFailed(
-            "config", f"{BLOCKFROST_TOKEN_VARIABLE} is not a token for Midnight {network} "
-                      f"(those start with {prefix})")
-    return token
+            "config", f"{DEMETER_KEY_VARIABLE} is not a Demeter key for Midnight GraphQL "
+                      "(those start with midnightgraphql1)")
+    return key
 
 
 # --------------------------------------------------------------------------
@@ -232,7 +231,7 @@ def _http_problem(service: str, code: int) -> tuple[str, str]:
     if code == 402:
         return "rate_limited", f"The daily limit of the {service} account is used up."
     if code in (401, 403):
-        return "refused", f"{service} refused access. The operator should check the token."
+        return "refused", f"{service} refused access. The operator should check the key."
     if code in (400, 404, 410, 413, 422):
         return "refused", f"{service} did not accept the request (HTTP {code})."
     return "unreachable", f"{service} answered with an error (HTTP {code}). Try again later."
@@ -262,9 +261,9 @@ def _midnight(query: str, variables: dict | None = None) -> dict:
         raise LookupFailed("config", "Midnight lookups are switched off.")
     headers = {}
     if _settings["midnight_official"]:
-        token = _blockfrost_token(_settings["midnight_network"])
-        if token:
-            headers["project_id"] = token
+        key = _demeter_key(_settings["midnight_network"])
+        if key:
+            headers["dmtr-api-key"] = key
     answer = _request("The Midnight indexer", _settings["midnight_url"],
                       {"query": query, "variables": variables or {}}, headers)
     if not isinstance(answer, dict):
