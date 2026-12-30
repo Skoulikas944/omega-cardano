@@ -1,0 +1,27 @@
+{
+  "tip": [{"hash": "3f7ade808f6681620f6d53b873e5dbac1ffab48b41367712a9215ad33ca9893f", "epoch_no": 676, "era": "Conway", "abs_slot": 207083144, "epoch_slot": 414344, "block_height": 14396935, "block_no": 14396935, "block_time": 1798649435}],
+  "address_info": [{"address": "addr1qy2jt0qpqz2z2z9zx5w4xemekkce7yderz53kjue53lpqv90lkfa9sgrfjuz6uvt4uqtrqhl2kj0a9lnr9ndzutx32gqleeckv", "balance": "184660195", "stake_address": "stake1uxhlmy7jcyp5ewpdwx967q93stl4tf87jle3jek3w9ng4yq3pea8k", "script_address": false}],
+  "address_info_never_used": [],
+  "address_assets": [
+    {"address": "addr1qy2jt0qpqz2z2z9zx5w4xemekkce7yderz53kjue53lpqv90lkfa9sgrfjuz6uvt4uqtrqhl2kj0a9lnr9ndzutx32gqleeckv", "policy_id": "02b154ec63f3ac1a1c9ea9e73717fa5c88422425953bc181dbfbd43a", "asset_name": "4e465455303032354d6f6e7374726f63697479303335", "fingerprint": "asset14sgja99zqzwnj544m84qwkdvuy80wjsr5p34n7", "decimals": 0, "quantity": "1"},
+    {"address": "addr1qy2jt0qpqz2z2z9zx5w4xemekkce7yderz53kjue53lpqv90lkfa9sgrfjuz6uvt4uqtrqhl2kj0a9lnr9ndzutx32gqleeckv", "policy_id": "0943777e4af02e0a2d1a15e3d12e508116e3fb626c12f0b5cd1f5951", "asset_name": "54696c653235536572696573314e756d6265723134", "fingerprint": "asset1kmcx2fjcpndvlhk59dvrukzgchxh7elztjdupe", "decimals": 0, "quantity": "1"}
+  ],
+  "account_info": [{"stake_address": "stake1uyrx65wjqjgeeksd8hptmcgl5jfyrqkfq0xe8xlp367kphsckq250", "status": "registered", "delegated_pool": "pool14wk2m2af7y4gk5uzlsmsunn7d9ppldvcxxa5an9r5ywek8330fg", "delegated_drep": null, "total_balance": "1063082077903", "utxo": "1063082077903", "rewards": "337307159865", "withdrawals": "346111028689", "rewards_available": "0", "deposit": "2000000", "reserves": "11223800", "treasury": "8792645024", "proposal_refund": "0"}],
+  "tx_status": [{"tx_hash": "c73bcfdadfd10abfcb45bb5e9e07c0f4442e894b314946910d01f901afaa682d", "num_confirmations": 21}],
+  "tx_status_unknown": [{"tx_hash": "abababababababababababababababababababababababababababababababab", "num_confirmations": null}],
+  "tx_info": [{
+    "tx_hash": "c73bcfdadfd10abfcb45bb5e9e07c0f4442e894b314946910d01f901afaa682d", "block_height": 14396934, "tx_timestamp": 1798649419, "fee": "922973",
+    "collateral_inputs": [{"value": "9991263"}],
+    "plutus_contracts": [{"valid_contract": true}, {"valid_contract": true}, {"valid_contract": true}, {"valid_contract": true}, {"valid_contract": true}],
+    "outputs": [{"payment_addr": {"cred": "d8b69fc53637bcfadbc4469083f706bc293f4d9d2296646c5ca167bb", "bech32": "addr1w8vtd879xcmme7kmc3rfpqlhq67zj06dn53fvervtjsk0wc7a283u"}, "value": "1297800000", "asset_list": [
+      {"decimals": 6, "quantity": "44939064049", "policy_id": "1f3aec8bfe7ea4fe14c5f121e2a92e301afe414147860d557cac7e34", "asset_name": "5553444378", "fingerprint": "asset1e7eewpjw8ua3f2gpfx7y34ww9vjl63hayn80kl"},
+      {"decimals": 0, "quantity": "1", "policy_id": "d8b69fc53637bcfadbc4469083f706bc293f4d9d2296646c5ca167bb", "asset_name": "68492c55818a130023c4e6d4d992fd59316d19402930cf13712ffe376ac3cf0a", "fingerprint": "asset18v6lpwrhv45sszm8h58z5zzgyx3yw9vutwt8ph"},
+      {"decimals": 6, "quantity": "127628826356", "policy_id": "0691b2fecca1ac4f53cb6dfb00b7013e561d1f34403b957cbb5af1fa", "asset_name": "4e49474854", "fingerprint": "asset1wd3llgkhsw6etxf2yca6cgk9ssrpva3wf0pq9a"}]}]
+  }],
+  "asset_info": [{"policy_id": "a0028f350aaabe0545fdcb56b039bfb08e4bb4d8c4d7c3c7d481c235", "asset_name": "484f534b59", "fingerprint": "asset17q7r59zlc3dgw0venc80pdv566q6yguw03f0d9", "total_supply": "1000000000000001", "mint_cnt": 4, "burn_cnt": 2, "creation_time": 1636150513, "token_registry_metadata": {"url": "https://hosky.io", "logo": "", "name": "HOSKY Token", "ticker": "HOSKY", "decimals": 0, "description": ""}}],
+  "midnight_block": {"data": {"block": {"height": 769707, "timestamp": 1798649766000}}},
+  "midnight_contract": {"data": {"contractAction": {"__typename": "ContractCall", "address": "3d099d4ff575a2e77869b6309e24cd7a82a6cb0f11a8afb514876732a31fdf62", "entryPoint": "submitNative", "transaction": {"hash": "46917b5c55de26ee80e4304233d8d007659f27d902dc9f90ad08dfa98ef25e7d", "block": {"height": 769702, "timestamp": 1798649736000}}}}},
+  "midnight_contract_unknown": {"data": {"contractAction": null}},
+  "midnight_transactions": {"data": {"transactions": [{"__typename": "RegularTransaction", "hash": "fd0a1f9a2f1f1636bae81bc9bf821340a187fd5c1e8df9ab658de9eb1edd8dd4", "fee": "1106550171428572", "transactionResult": {"status": "SUCCESS"}, "block": {"height": 769693, "timestamp": 1798649682001}, "contractActions": [{"__typename": "ContractCall", "address": "3d099d4ff575a2e77869b6309e24cd7a82a6cb0f11a8afb514876732a31fdf62", "entryPoint": "completeNative"}]}]}},
+  "midnight_dust": {"data": {"dustGenerationStatus": [{"cardanoRewardAddress": "stake_test1uqtgpdz0chm6jnxx7erfd7rhqfud7t4ajazx8es8xk8x3ts06psdv", "registered": false, "nightBalance": "0", "maxCapacity": "0", "currentCapacity": "0"}]}}
+}
